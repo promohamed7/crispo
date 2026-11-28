@@ -262,7 +262,7 @@ function TopBar({ table }: { table: string }) {
 // Their own photographs, crossfading slowly inside the ring.
 const HERO = [
   { src: "/img/tray.webp", pos: "30% 55%" },
-  { src: "/img/burgers.webp", pos: "50% 45%" },
+  { src: "/img/chicken.webp", pos: "50% 50%" },
   { src: "/img/family.webp", pos: "50% 50%" },
 ];
 
@@ -430,28 +430,30 @@ function Offer() {
   );
 }
 
-// Their photo of the two burgers, set in the ring between the two zones.
+// The two zones side by side: two rings that overlap like the two burgers they hold.
 function Showcase() {
   const { lang } = useLang();
   const reduce = useReducedMotion();
+  const rings = [
+    { src: "/img/chicken.webp", alt: lang === "en" ? "A crispy chicken burger" : "برجر تشيكن مقرمش", from: -1 },
+    { src: "/img/beef.webp", alt: lang === "en" ? "A double beef burger" : "برجر بيف دبل", from: 1 },
+  ];
   return (
     <figure className="mt-20 grid place-items-center">
-      <motion.div
-        className="ring-photo aspect-square w-[88%] max-w-[440px] outline outline-[4px] outline-offset-[8px] outline-[var(--flame)]"
-        initial={reduce ? false : { clipPath: "circle(12% at 50% 50%)", scale: 0.9 }}
-        whileInView={{ clipPath: "circle(50% at 50% 50%)", scale: 1 }}
-        viewport={{ once: true, amount: 0.4 }}
-        transition={{ duration: 0.9, ease: EASE }}
-      >
-        <img
-          src="/img/burgers.webp"
-          alt={lang === "en" ? "A beef burger and a chicken burger from CRISPO" : "برجر بيف وبرجر تشيكن من كرسبو"}
-          loading="lazy"
-          width={440}
-          height={440}
-          className="h-full w-full object-cover"
-        />
-      </motion.div>
+      <div className="flex w-full max-w-[560px] justify-center">
+        {rings.map((r, k) => (
+          <motion.div
+            key={r.src}
+            className={`ring-photo aspect-square w-[50%] outline outline-[4px] outline-offset-[6px] outline-[var(--flame)] ${k ? "-ms-[8%] mt-[14%]" : ""}`}
+            initial={reduce ? false : { clipPath: "circle(12% at 50% 50%)", x: r.from * 30 }}
+            whileInView={{ clipPath: "circle(50% at 50% 50%)", x: 0 }}
+            viewport={{ once: true, amount: 0.4 }}
+            transition={{ duration: 0.9, ease: EASE, delay: k * 0.12 }}
+          >
+            <img src={r.src} alt={r.alt} loading="lazy" width={300} height={300} className="h-full w-full object-cover" />
+          </motion.div>
+        ))}
+      </div>
       <figcaption className="display mt-6 text-center text-[1.7rem]">{lang === "en" ? "Chicken or beef? Both." : "تشيكن ولا بيف؟ الاتنين."}</figcaption>
     </figure>
   );
