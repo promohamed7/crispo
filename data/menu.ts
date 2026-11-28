@@ -169,7 +169,6 @@ export const CATALOG: Category[] = [
       { ar: "3 قطع استربس", en: "3 strips", price: 150 },
       { ar: "5 قطع استربس", en: "5 strips", price: 200 },
       { ar: "وجبة كرسبو", en: "Crispo meal", price: 235, note: ["2 بروست مع 2 استربس", "2 broast pieces with 2 strips"] },
-      { ar: "10 قطع استربس", en: "10 strips", price: 380, tag: "offer" },
     ],
     {
       img: "individual",

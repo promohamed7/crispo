@@ -13,7 +13,7 @@ import { CategoryNav } from "./CategoryNav";
 import { CartSheet } from "./CartSheet";
 import { ItemSheet, type Opened } from "./ItemSheet";
 import { MenuSection } from "./MenuSection";
-import { StoreCtx, useStore, type Store } from "./store";
+import { StoreCtx, type Store } from "./store";
 
 const EASE = [0.23, 1, 0.32, 1] as const;
 
@@ -185,7 +185,6 @@ function Menu() {
                 {visible.map(({ c, products }) => (
                   <div key={c.slug}>
                     <MenuSection category={c} products={products} q={q ? query.trim() : undefined} />
-                    {!q && c.slug === "meals" && <Offer />}
                     {!q && c.slug === "chicken" && <Showcase />}
                   </div>
                 ))}
@@ -372,43 +371,6 @@ function Search({ query, setQuery }: { query: string; setQuery: (v: string) => v
         )}
       </AnimatePresence>
     </label>
-  );
-}
-
-// Their own post: the 10-strip tray.
-function Offer() {
-  const { lang } = useLang();
-  const t = useT();
-  const { add } = useStore();
-  const reduce = useReducedMotion();
-  const id = 206;
-  return (
-    <motion.figure
-      className="relative mt-8 overflow-hidden rounded-[32px] bg-[var(--bg-2)] lg:grid lg:grid-cols-2 lg:items-end"
-      initial={reduce ? false : { opacity: 0, y: 24 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.3 }}
-      transition={{ duration: 0.6, ease: EASE }}
-    >
-      <img
-        src="/img/offer.webp"
-        alt={lang === "en" ? "10 CRISPO strips with fries, bread and sauces" : "10 قطع استربس من كرسبو مع بطاطس وخبز وصوصات"}
-        loading="lazy"
-        width={810}
-        height={1080}
-        className="aspect-[4/5] w-full object-cover"
-      />
-      <figcaption className="flex items-center justify-between gap-3 p-4 lg:flex-col lg:items-start lg:gap-6 lg:p-10">
-        <span className="text-[16px] font-bold lg:display lg:text-[2.6rem] lg:leading-tight">{lang === "en" ? "10 strips for 380 EGP" : "10 قطع استربس بـ380 ج"}</span>
-        <button
-          type="button"
-          onClick={(e) => add({ productId: id }, e.currentTarget.getBoundingClientRect())}
-          className="press h-12 shrink-0 rounded-full bg-[var(--flame)] px-5 text-[15px] font-bold text-[var(--flame-ink)]"
-        >
-          {t.add}
-        </button>
-      </figcaption>
-    </motion.figure>
   );
 }
 
