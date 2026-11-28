@@ -1,0 +1,151 @@
+"use client";
+
+import { createContext, useContext } from "react";
+
+// Arabic first, English on the switch. The WhatsApp message is always Arabic
+// so the shop reads every order the same way.
+
+const AR = {
+  lang: "ar" as "ar" | "en",
+  dir: "rtl" as "rtl" | "ltr",
+  switchTo: "EN",
+  switchLabel: "English",
+  headline: "مقرمشة من أول قطمة",
+  heroSub: "فراخ مقلية وبرجر وشاورما في مدينة السادات. اختار من المنيو وطلبك يوصل المحل على واتساب.",
+  seeMenu: "شوف المنيو",
+  callUs: "اتصل بكرسبو",
+  currency: "ج",
+  items: (n: number) => (n === 1 ? "صنف واحد" : n === 2 ? "صنفين" : n <= 10 ? `${n} أصناف` : `${n} صنف`),
+  add: "أضف",
+  addOne: (n: string) => `أضف ${n}`,
+  lessOne: "شيل واحد",
+  moreOne: "زود واحد",
+  pick: "اختار",
+  from: "من",
+  hot: "حار",
+  offer: "عرض",
+  inside: "جواه إيه",
+  size: "الحجم",
+  itemNote: "ملاحظة على الصنف",
+  notesPh: "مثلا: من غير مخلل، الصوص على جنب",
+  // the bucket
+  bucketTitle: "اعمل الباكت بتاعك",
+  pieces: "عدد القطع",
+  piecesN: (n: number) => `${n} قطعة`,
+  mealType: "نوع الوجبة",
+  withIt: "معاها",
+  addBucket: "أضف الباكت",
+  fullOnly: "الـ20 قطعة كاملة بس",
+  // order
+  viewOrder: "طلبك",
+  order: "طلبك",
+  emptyOrder: "الباكت لسه فاضي",
+  emptyOrderHint: "اختار من المنيو ودوس + وهيتحط هنا",
+  orderType: "هتستلم إزاي؟",
+  types: { DELIVERY: "دليفري", PICKUP: "تيك أواي", DINE_IN: "في المحل" },
+  tableNo: "رقم الترابيزة",
+  name: "الاسم",
+  phone: "رقم الموبايل",
+  address: "العنوان بالتفصيل",
+  addressPh: "المجاورة، رقم العمارة، الدور",
+  notes: "ملاحظات على الطلب",
+  total: "الإجمالي",
+  deliveryFee: "رسوم التوصيل بيأكدها المحل معاك.",
+  send: "ابعت الطلب على واتساب",
+  tableErr: "اكتب رقم الترابيزة",
+  nameErr: "اكتب اسمك",
+  phoneErr: "اكتب رقم موبايل مصري صحيح",
+  addressErr: "اكتب العنوان علشان الطيار يوصلك",
+  clearOrder: "امسح الطلب",
+  footer: "الطلب بيتفتح في واتساب جاهز، دوس إرسال وكرسبو هيأكده معاك.",
+  sent: "اتبعت",
+  table: (t: string) => `ترابيزة ${t}`,
+  // contact
+  visitTitle: "كرسبو في السادات",
+  visitBody: "كُل عندنا، خد طلبك تيك أواي، أو اطلبه لحد باب البيت. الطلبات على واتساب والتليفون.",
+  directions: "الاتجاهات على الخريطة",
+  whatsapp: "كلمنا واتساب",
+  noResults: "مفيش حاجة بالاسم ده",
+  search: "بتدور على إيه؟",
+  clear: "مسح",
+  credit: "صور كرسبو من صفحتهم. صور الأقسام من Unsplash وPexels.",
+  sections: "أقسام المنيو",
+};
+
+export type Strings = typeof AR;
+
+const EN: Strings = {
+  lang: "en",
+  dir: "ltr",
+  switchTo: "ع",
+  switchLabel: "العربية",
+  headline: "Crunch from the first bite",
+  heroSub: "Fried chicken, burgers and shawarma in Sadat City. Pick from the menu and your order goes to the shop on WhatsApp.",
+  seeMenu: "See the menu",
+  callUs: "Call CRISPO",
+  currency: "EGP",
+  items: (n: number) => (n === 1 ? "1 item" : `${n} items`),
+  add: "Add",
+  addOne: (n: string) => `Add ${n}`,
+  lessOne: "One less",
+  moreOne: "One more",
+  pick: "Choose",
+  from: "from",
+  hot: "Spicy",
+  offer: "Offer",
+  inside: "What's inside",
+  size: "Size",
+  itemNote: "Note for this item",
+  notesPh: "e.g. no pickles, sauce on the side",
+  bucketTitle: "Build your bucket",
+  pieces: "Pieces",
+  piecesN: (n: number) => `${n} pieces`,
+  mealType: "Meal",
+  withIt: "Comes with",
+  addBucket: "Add the bucket",
+  fullOnly: "The 20-piece comes as a full meal only",
+  viewOrder: "Your order",
+  order: "Your order",
+  emptyOrder: "The bucket is empty",
+  emptyOrderHint: "Pick from the menu and tap + to add it here",
+  orderType: "How do you want it?",
+  types: { DELIVERY: "Delivery", PICKUP: "Takeaway", DINE_IN: "Dine in" },
+  tableNo: "Table number",
+  name: "Name",
+  phone: "Mobile number",
+  address: "Full address",
+  addressPh: "District, building, floor",
+  notes: "Notes for the order",
+  total: "Total",
+  deliveryFee: "The shop confirms the delivery fee with you.",
+  send: "Send order on WhatsApp",
+  tableErr: "Enter the table number",
+  nameErr: "Enter your name",
+  phoneErr: "Enter a valid Egyptian mobile number",
+  addressErr: "Enter your address so the rider finds you",
+  clearOrder: "Clear order",
+  footer: "WhatsApp opens with the order written. Tap send and CRISPO confirms it with you.",
+  sent: "Sent",
+  table: (t: string) => `Table ${t}`,
+  visitTitle: "CRISPO in Sadat City",
+  visitBody: "Eat in, take away or have it delivered. Orders on WhatsApp and by phone.",
+  directions: "Directions on the map",
+  whatsapp: "Message us on WhatsApp",
+  noResults: "Nothing by that name",
+  search: "Looking for something?",
+  clear: "Clear",
+  credit: "CRISPO photos from their page. Section photos from Unsplash and Pexels.",
+  sections: "Menu sections",
+};
+
+export const STRINGS = { ar: AR, en: EN };
+export type Lang = keyof typeof STRINGS;
+
+export const LangCtx = createContext<{ lang: Lang; setLang: (l: Lang) => void }>({ lang: "ar", setLang: () => {} });
+export const useLang = () => useContext(LangCtx);
+export const useT = () => STRINGS[useContext(LangCtx).lang];
+
+export const pick = <T extends { ar: string; en: string }>(o: T, lang: Lang) => (lang === "en" ? o.en : o.ar);
+export const pickPair = (p: readonly [string, string] | undefined, lang: Lang) => (p ? (lang === "en" ? p[1] : p[0]) : undefined);
+
+export const money = (cents: number) => new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(cents / 100);

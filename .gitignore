@@ -1,0 +1,7 @@
+node_modules
+.next
+out
+.impeccable/review
+*.tsbuildinfo
+next-env.d.ts
+notes/*.jpg

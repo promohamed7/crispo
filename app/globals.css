@@ -1,0 +1,200 @@
+@import "tailwindcss";
+
+/* CRISPO: black like their boxes and bucket, one flame orange from the mark.
+   The ring around the flame is the one shape the whole menu is built from. */
+:root {
+  --bg: #0f0d0c;
+  --bg-2: #1a1715;
+  --bg-3: #26211e;
+  --ink: #f2f0ec;
+  --muted: #bdb2a7;
+  --faint: #8a7f75;
+  --flame: #f26522;
+  --flame-2: #ff8a4c;
+  --flame-ink: #1a0b03;
+  --crust: #c9772f;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  color-scheme: dark;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+html {
+  background: var(--bg);
+  overflow-x: clip;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  min-height: 100dvh;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  caret-color: var(--flame);
+}
+
+::selection {
+  background: var(--flame);
+  color: var(--flame-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--flame);
+  outline-offset: 3px;
+  border-radius: 999px;
+}
+
+.display {
+  font-family: var(--font-display), var(--font-body), sans-serif;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.15;
+}
+.num {
+  font-variant-numeric: tabular-nums;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Every press answers. */
+.press {
+  transition:
+    transform 160ms var(--ease-out),
+    background-color 200ms ease,
+    color 200ms ease;
+}
+.press:active {
+  transform: scale(0.96);
+}
+.press-row {
+  transition:
+    background-color 200ms ease,
+    transform 160ms var(--ease-out);
+}
+.press-row:active {
+  transform: scale(0.985);
+  background-color: var(--bg-2);
+}
+@media (hover: hover) and (pointer: fine) {
+  .press-row:hover {
+    background-color: var(--bg-2);
+  }
+  .press:hover {
+    filter: brightness(1.08);
+  }
+}
+
+/* Inputs: flat filled blocks, a lighter tone of the sheet. */
+.field {
+  display: block;
+  width: 100%;
+  min-height: 52px;
+  border-radius: 18px;
+  border: 2px solid transparent;
+  background: var(--bg-3);
+  color: var(--ink);
+  padding: 12px 16px;
+  font: inherit;
+  font-size: 16px;
+  outline: none;
+  transition:
+    border-color 200ms ease,
+    background-color 200ms ease;
+}
+.field::placeholder {
+  color: var(--faint);
+}
+.field:focus {
+  border-color: var(--flame);
+}
+.field[aria-invalid="true"] {
+  border-color: #ff5a4a;
+}
+
+/* The ring from the mark, at photo size. */
+.ring-photo {
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--bg-2);
+}
+
+/* The coupon: half-circle notches on its two long edges. */
+.coupon {
+  --n: 15px;
+  -webkit-mask:
+    radial-gradient(circle var(--n) at 0 var(--cut, 58%), transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--n) at 100% var(--cut, 58%), transparent 98%, #000) right / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle var(--n) at 0 var(--cut, 58%), transparent 98%, #000) left / 51% 100% no-repeat,
+    radial-gradient(circle var(--n) at 100% var(--cut, 58%), transparent 98%, #000) right / 51% 100% no-repeat;
+}
+
+/* Hero: the photo ring drifts up and the big disc turns as the page scrolls. */
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-disc {
+      animation: disc linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 90vh;
+    }
+    .hero-ring {
+      animation: ring linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 90vh;
+    }
+  }
+}
+@keyframes disc {
+  to {
+    transform: translate3d(0, -12vh, 0) rotate(-24deg) scale(1.08);
+  }
+}
+@keyframes ring {
+  to {
+    transform: translate3d(0, -6vh, 0) scale(0.92);
+  }
+}
+
+/* The flame in the mark breathes like a fire. */
+@media (prefers-reduced-motion: no-preference) {
+  .flicker {
+    transform-origin: 50% 85%;
+    animation: flicker 2.6s ease-in-out infinite;
+  }
+}
+@keyframes flicker {
+  0%,
+  100% {
+    transform: scale(1, 1) rotate(0deg);
+  }
+  30% {
+    transform: scale(0.98, 1.04) rotate(-1.2deg);
+  }
+  55% {
+    transform: scale(1.02, 0.97) rotate(0.8deg);
+  }
+  80% {
+    transform: scale(0.99, 1.03) rotate(-0.5deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
