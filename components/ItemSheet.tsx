@@ -76,7 +76,7 @@ function Body({ product, category, initialSize, onClose }: { product: Product; c
           <motion.div
             className="ring-photo h-[184px] w-[184px] outline outline-[3px] outline-offset-[6px] outline-[var(--flame)]"
             initial={{ clipPath: "circle(10% at 50% 50%)", rotate: -30, scale: 0.9 }}
-            animate={{ clipPath: "circle(50% at 50% 50%)", rotate: 0, scale: 1 }}
+            animate={{ clipPath: "circle(75% at 50% 50%)", rotate: 0, scale: 1 }}
             transition={{ duration: 0.6, ease: EASE, delay: 0.05 }}
           >
             <img src={`/img/${category.img}.webp`} alt="" className="h-full w-full object-cover" />

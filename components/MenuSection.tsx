@@ -62,7 +62,7 @@ export function SectionHead({ category, count }: { category: Category; count: nu
         <motion.div
           className="ring-photo relative h-[clamp(112px,34vw,168px)] w-[clamp(112px,34vw,168px)] shrink-0 lg:h-[280px] lg:w-[280px] outline outline-[3px] outline-offset-[5px] outline-[var(--flame)]"
           initial={reduce ? false : { clipPath: "circle(0% at 50% 50%)", rotate: -20 }}
-          whileInView={{ clipPath: "circle(50% at 50% 50%)", rotate: 0 }}
+          whileInView={{ clipPath: "circle(75% at 50% 50%)", rotate: 0 }}
           viewport={{ once: true, amount: 0.5 }}
           transition={{ duration: 0.8, ease: EASE, delay: 0.08 }}
         >

@@ -228,7 +228,7 @@ export const CATALOG: Category[] = [
       { ar: "كرسبو فرنساوي", en: "Crispo French", price: 95, ing: ["strip", "lettuce", "mayo", "cheddar"] },
       { ar: "بطاطس وش موتزاريلا", en: "Fries & mozzarella", price: 65 },
     ],
-    { img: "strips", note: ["ساندوتشات العيش الفرنساوي، حجم لارج.", "On French bread, large."] },
+    { img: "french", note: ["ساندوتشات العيش الفرنساوي، حجم لارج.", "On French bread, large."] },
   ),
   cat(
     6,
