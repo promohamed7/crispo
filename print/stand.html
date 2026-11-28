@@ -8,15 +8,15 @@
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body { width: 148mm; height: 210mm; }
   body { background: #0f0d0c; color: #f2f0ec; font-family: "Readex Pro", sans-serif; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .card { position: relative; width: 148mm; height: 210mm; overflow: hidden; display: flex; flex-direction: column; align-items: center; }
+  .card { position: relative; width: 148mm; height: 210mm; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: center; }
   /* the ring of the mark, large and cropped, as on the menu */
   .disc { position: absolute; width: 104mm; height: 104mm; border-radius: 50%; background: #f26522; top: -74mm; left: -58mm; }
   .ring { position: absolute; width: 64mm; height: 64mm; border-radius: 50%; background: #f26522; bottom: -46mm; right: -34mm; }
-  .logo { position: relative; width: 62mm; margin-top: 16mm; }
-  .qrbox { position: relative; margin-top: 9mm; width: 84mm; height: 84mm; background: #fff; border-radius: 9mm; padding: 7mm; }
+  .logo { position: relative; width: 74mm; }
+  .qrbox { position: relative; margin-top: 14mm; width: 96mm; height: 96mm; background: #fff; border-radius: 9mm; padding: 8mm; }
   .qrbox img.qr { width: 100%; height: 100%; display: block; }
-  .center { position: absolute; left: 50%; top: 50%; width: 19mm; height: 19mm; margin: -9.5mm 0 0 -9.5mm; border-radius: 50%; background: #fff; display: grid; place-items: center; }
-  .center img { width: 15mm; height: 15mm; }
+  .center { position: absolute; left: 50%; top: 50%; width: 21mm; height: 21mm; margin: -10.5mm 0 0 -10.5mm; border-radius: 50%; background: #fff; display: grid; place-items: center; }
+  .center img { width: 17mm; height: 17mm; }
   .name { position: relative; margin-top: 8mm; font-family: "Lalezar", sans-serif; font-size: 15mm; line-height: 1.05; text-align: center; }
   .name span { color: #f26522; }
   .sub { position: relative; margin-top: 3mm; font-size: 4.4mm; font-weight: 600; color: #f2f0ec; text-align: center; }
@@ -32,9 +32,6 @@
       <img class="qr" src="qr.svg" alt="QR">
       <span class="center"><img src="mark.svg" alt=""></span>
     </div>
-    <h1 class="name">كرسبو <span>فرايد تشيكن</span></h1>
-    <p class="sub">امسح الكود، اختار من المنيو، واطلب على واتساب</p>
-    <p class="url">crispo-menu.vercel.app</p>
   </div>
 </body>
 </html>
