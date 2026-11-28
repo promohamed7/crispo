@@ -296,7 +296,7 @@ export const CATALOG: Category[] = [
       { ar: "ريزو تايجر", en: "Tiger Rizo", price: 80 },
       { ar: "ريزو سويت تشيلي", en: "Sweet chili Rizo", price: 80 },
     ],
-    { img: "strips", note: ["أرز مكرمل وصوص من اختيارك وقطع استربس مقرمشة.", "Caramelised rice, the sauce you pick and crispy strips."] },
+    { img: "rizo", note: ["أرز مكرمل وصوص من اختيارك وقطع استربس مقرمشة.", "Caramelised rice, the sauce you pick and crispy strips."] },
   ),
   cat(
     11,

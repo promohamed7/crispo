@@ -9,6 +9,7 @@ import { LangCtx, STRINGS, pick, useLang, useT, type Lang } from "@/lib/i18n";
 import { cartReducer, imgOf, lineKey, resolve, totals, type Customer, type Line } from "@/lib/order";
 import { fold } from "@/lib/search";
 import { CartBar } from "./CartBar";
+import { CategoryNav } from "./CategoryNav";
 import { CartSheet } from "./CartSheet";
 import { ItemSheet, type Opened } from "./ItemSheet";
 import { MenuSection } from "./MenuSection";
@@ -134,7 +135,7 @@ function Menu() {
         const hit = entries.filter((e) => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
         if (hit) setActive(hit.target.id);
       },
-      { rootMargin: "-120px 0px -60% 0px" },
+      { rootMargin: "-150px 0px -55% 0px" },
     );
     els.forEach((el) => io.observe(el));
     return () => io.disconnect();
@@ -144,8 +145,10 @@ function Menu() {
     const strip = tabsRef.current;
     const chip = strip?.querySelector<HTMLElement>(`[data-tab="${active}"]`);
     if (!strip || !chip) return;
-    const left = chip.offsetLeft - strip.clientWidth / 2 + chip.clientWidth / 2;
-    strip.scrollTo({ left, behavior: "smooth" });
+    // measured on screen, so it works the same right-to-left and left-to-right
+    const c = chip.getBoundingClientRect();
+    const r = strip.getBoundingClientRect();
+    strip.scrollBy({ left: c.left + c.width / 2 - (r.left + r.width / 2), behavior: "smooth" });
   }, [active, lang]);
 
   const jump = (slug: string) => {
@@ -154,7 +157,7 @@ function Menu() {
     setActive(slug);
     haptic(6);
     jumping.current = true;
-    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 70, behavior: "smooth" });
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 50, behavior: "smooth" });
     window.setTimeout(() => (jumping.current = false), 900);
   };
 
@@ -165,28 +168,7 @@ function Menu() {
         <Hero onSee={() => jump(CATALOG[0].slug)} />
         <Search query={query} setQuery={setQuery} />
 
-        <nav aria-label={t.sections} className="sticky top-0 z-20 -mx-4 bg-[var(--bg)] pb-2.5 pt-[calc(env(safe-area-inset-top)+10px)]">
-          <div ref={tabsRef} className="no-scrollbar overflow-x-auto px-4">
-            <div className="flex w-max gap-1.5">
-              {visible.map(({ c }) => {
-                const on = active === c.slug;
-                return (
-                  <button
-                    key={c.slug}
-                    data-tab={c.slug}
-                    type="button"
-                    onClick={() => jump(c.slug)}
-                    aria-current={on ? "true" : undefined}
-                    className="press relative flex h-11 items-center gap-2 rounded-full px-4 text-[15px] font-semibold"
-                  >
-                    {on && <motion.span layoutId="tab" className="absolute inset-0 rounded-full bg-[var(--flame)]" transition={{ type: "spring", duration: 0.45, bounce: 0.2 }} />}
-                    <span className={`relative whitespace-nowrap transition-colors duration-200 ${on ? "text-[var(--flame-ink)]" : "text-[var(--ink)]"}`}>{pick(c, lang)}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        </nav>
+        <CategoryNav ref={tabsRef} categories={visible.map((v) => v.c)} active={active} onJump={jump} />
 
         <main className="pb-40">
           <AnimatePresence mode="wait" initial={false}>
