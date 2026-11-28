@@ -261,7 +261,7 @@ function TopBar({ table }: { table: string }) {
 
 // Their own photographs, crossfading slowly inside the ring.
 const HERO = [
-  { src: "/img/tray.webp", pos: "30% 55%" },
+  { src: "/img/tray.webp", pos: "52% 55%" },
   { src: "/img/burgers.webp", pos: "50% 50%" },
   { src: "/img/family.webp", pos: "50% 50%" },
 ];
