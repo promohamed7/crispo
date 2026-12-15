@@ -487,6 +487,7 @@ function Footer() {
         <FacebookLogo size={22} weight="fill" />
       </a>
       <p className="mt-6 max-w-[40ch] text-[13px] text-[var(--faint)]">{t.credit}</p>
+      <a href="https://inbyte.dev" target="_blank" rel="noopener" dir="ltr" lang="en" className="press mx-auto mt-4 block w-fit py-2 text-[12px] tracking-[0.04em] text-[var(--faint)] underline-offset-4 [@media(hover:hover)]:hover:underline">Designed by <span className="font-bold">INBYTE</span></a>
     </footer>
   );
 }
